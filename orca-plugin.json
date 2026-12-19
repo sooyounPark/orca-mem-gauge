@@ -1,0 +1,33 @@
+{
+  "manifestVersion": 2,
+  "id": "mem-gauge",
+  "publisher": "sooyounpark",
+  "name": "메모리 정리 Memory Cleaner",
+  "version": "1.0.0",
+  "description": "하단 바에 메모리 사용량(맥은 스왑, 윈도우는 페이지 파일 포함)을 보여 주고, 누르면 끝난 Claude 세션이 남긴 잔여 프로세스를 바로 정리합니다. 패널에서 오래된 Claude Code 세션·언어 서버·무거운 앱을 골라 끌 수 있습니다. macOS·Windows. Shows memory usage in the status bar, cleans up processes left behind by finished Claude sessions with one click, and lets you pick idle Claude Code sessions, language servers and heavy apps to close from a panel.",
+  "license": "MIT",
+  "repository": "https://github.com/sooyounPark/orca-mem-gauge",
+  "homepage": "https://github.com/sooyounPark/orca-mem-gauge",
+  "author": {
+    "name": "sooyounPark",
+    "url": "https://github.com/sooyounPark"
+  },
+  "engines": {
+    "orca": ">=1.4.248"
+  },
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "main": "src/worker.mjs",
+  "contributes": {
+    "panels": [
+      { "id": "mem-gauge", "title": "메모리", "icon": "gauge", "entry": "src/panel.html" }
+    ],
+    "commands": [
+      { "id": "memGauge.clean", "title": "메모리: 빠른 정리하고 목록 보기" }
+    ],
+    "statusBarItems": [
+      { "id": "mem", "text": "메모리", "icon": "gauge", "tooltip": "누르면 메모리 정리", "command": "memGauge.clean" }
+    ]
+  },
+  "capabilities": []
+}

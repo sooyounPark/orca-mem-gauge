@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="./panel.css">
+</head>
+<body>
+  <header>
+    <div class="row">
+      <div class="ws">
+        <div id="head" class="name">메모리 확인 중…</div>
+        <div id="sub" class="muted small"></div>
+      </div>
+      <button id="reload" class="icon" title="다시 확인" aria-label="다시 확인">↻</button>
+    </div>
+    <div class="meter" aria-hidden="true"><div id="bar"></div></div>
+  </header>
+  <div id="msg" class="muted small" role="status"></div>
+  <div id="lists" class="scroll"></div>
+  <footer>
+    <button id="go" class="primary" disabled>정리할 것을 골라 주세요</button>
+    <div class="muted small">Claude 세션을 꺼도 대화는 남아요. 그 폴더에서 <code>claude --resume</code> 으로 이어서 할 수 있어요.</div>
+  </footer>
+  <script src="./panel.js"></script>
+</body>
+</html>
